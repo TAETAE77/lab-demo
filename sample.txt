@@ -1,0 +1,5 @@
+US,GS,  ,   0.412  g
+US,GS,  ,   0.957  g
+ST,GS,  ,   1.002  g
+ST,GS,  ,   1.001  g
+ST,GS,  ,   1.003  g

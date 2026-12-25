@@ -1,0 +1,8 @@
+#!/bin/sh
+# main 직접 push를 막는다. 실수 방지용이며 --no-verify로 건너뛸 수 있다.
+while read -r _ _ remote_ref _; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "main에는 직접 push하지 않습니다. 브랜치를 push하고 PR을 만드세요." >&2
+    exit 1
+  fi
+done
