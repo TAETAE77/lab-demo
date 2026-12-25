@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -17,6 +18,24 @@ class ParseLine(unittest.TestCase):
         for bad in ("", "hello", "ST,GS,  ,  1.0  kg"):
             with self.assertRaises(ValueError):
                 parse_line(bad)
+
+
+class BalanceCLI(unittest.TestCase):
+    def run_cli(self, *args):
+        return subprocess.check_output(
+            [sys.executable, "balance.py", *args, "sample.txt"],
+            cwd=Path(__file__).resolve().parent.parent,
+            text=True,
+        )
+
+    def test_stable_only(self):
+        self.assertEqual(self.run_cli("--stable-only"), "1.002 g  안정\n1.001 g  안정\n1.003 g  안정\n")
+
+    def test_default_includes_unstable(self):
+        self.assertEqual(
+            self.run_cli(),
+            "0.412 g  흔들림\n0.957 g  흔들림\n1.002 g  안정\n1.001 g  안정\n1.003 g  안정\n",
+        )
 
 
 if __name__ == "__main__":
