@@ -12,3 +12,4 @@ python3 balance.py sample.txt
 
 ## 기능 목록
 - 저울 기록 파일을 읽어 무게를 출력
+- `--summary`: 안정(ST) 값의 개수, 평균, 표본 표준편차 출력
