@@ -1,5 +1,5 @@
 """전자저울 기록을 읽는다. 한 줄 형식: ST,GS,  ,   1.234  g"""
-import sys
+import argparse
 
 
 def parse_line(line):
@@ -19,7 +19,14 @@ def read_file(path):
 
 
 def main():
-    for r in read_file(sys.argv[1]):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", help="저울 기록 파일")
+    parser.add_argument("--stable-only", action="store_true", help="안정(ST) 값만 출력")
+    args = parser.parse_args()
+
+    for r in read_file(args.path):
+        if args.stable_only and not r["stable"]:
+            continue
         print(f"{r['grams']:.3f} g  {'안정' if r['stable'] else '흔들림'}")
 
 
